@@ -157,11 +157,13 @@ def page_overview(ctx: Context):
 def page_likert(ctx: Context):
     ds, df = ctx.ds, ctx.df
     T.hero("QP1 · Descritiva", "Itens em escala <em>Likert</em>",
-           "Barras divergentes: a categoria neutra fica centrada no zero, as respostas negativas à esquerda e as positivas à direita.")
+           "Barras divergentes: a categoria do meio fica centrada no zero; à esquerda, as respostas de menor frequência "
+           "(Nunca, Raramente) e à direita as de maior frequência (Frequentemente, Sempre).")
     if not guard(ctx):
         return
 
     dp_items = {i: C.ITEM_LABELS[i] for i in C.CONSTRUCTS["DP"]["itens"]}
+    dp_items["dp5"] = "Escrevo código SEM pensar em patterns<br><i>(invertido: à esquerda = mais patterns)</i>"
     T.section("DP", "Aplicação de design patterns", "respostas originais, antes da inversão")
     chart(G.likert_diverging(df, dp_items, C.FREQ5, C.FREQ5))
 
@@ -188,8 +190,10 @@ def page_likert(ctx: Context):
     else:
         chart(G.likert_diverging(wide, labels, C.FREQ5, C.FREQ5))
 
-    st.caption("O item “Escrevo código SEM pensar em patterns” é invertido (6 − x) no escore. "
-               "A pergunta de atenção não entra em nenhum escore.")
+    st.caption("O item “Escrevo código SEM pensar em patterns” é mostrado com as respostas originais: nele, responder "
+               "Nunca/Raramente indica MAIS uso de patterns, por isso ele é recodificado como 6 − x no escore. "
+               "A pergunta de atenção não entra em nenhum escore. Escala de concordância (1–5) no item de IA: "
+               "à esquerda discordância, à direita concordância.")
 
 
 # ---------------------------------------------------------------------------
