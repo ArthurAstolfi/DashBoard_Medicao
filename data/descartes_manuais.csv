@@ -1,0 +1,4 @@
+# Descartes manuais decididos pelo grupo. Uma linha por resposta.
+# linha = número da linha na planilha original (o cabeçalho é a linha 1).
+# Exemplo: 12,Resposta duplicada do mesmo respondente,26/11/2026,Fulano
+linha,motivo,data,responsavel

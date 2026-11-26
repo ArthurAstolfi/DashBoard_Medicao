@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Streamlit — credenciais nunca vão para o repositório
+.streamlit/secrets.toml
+*service_account*.json
+
+# Dados brutos do formulário (seção 6.5 do protocolo: não publicar a planilha)
+data/raw/*
+!data/raw/.gitkeep
+
+# SO / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
