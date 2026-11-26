@@ -31,10 +31,22 @@ def load_dataset(content: bytes) -> D.Dataset:
     return D.build_dataset(D.read_csv_bytes(content), D.read_manual_discards())
 
 
-if not D.RAW_CSV.exists():
-    st.error("Arquivo de dados não encontrado: coloque o CSV exportado do formulário em `data/raw/respostas.csv`.")
+def raw_bytes() -> bytes | None:
+    """Local: data/raw/respostas.csv. Publicado (Streamlit Cloud): secret `respostas_csv`."""
+    if D.RAW_CSV.exists():
+        return D.RAW_CSV.read_bytes()
+    try:
+        return st.secrets["respostas_csv"].strip().encode("utf-8")
+    except (KeyError, FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
+        return None
+
+
+content = raw_bytes()
+if content is None:
+    st.error("Dados não encontrados: coloque o CSV exportado do formulário em `data/raw/respostas.csv` "
+             "ou configure o secret `respostas_csv` no Streamlit Cloud.")
     st.stop()
-ds = load_dataset(D.RAW_CSV.read_bytes())
+ds = load_dataset(content)
 
 # ---------------------------------------------------------------------------
 # Filtros por segmento (aplicados às respostas válidas)

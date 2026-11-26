@@ -65,6 +65,22 @@ O dashboard lê o export bruto do formulário em `data/raw/respostas.csv` (no Go
 e **não é publicada na web** (seção 6.4 do protocolo), por isso `data/raw/` está no `.gitignore`:
 quem clonar o repositório precisa colocar o CSV nessa pasta antes de rodar.
 
+## Publicação (Streamlit Community Cloud)
+
+O app publicado lê os dados de um *secret* em vez do arquivo, para que a planilha não vá para o GitHub:
+
+1. Em [share.streamlit.io](https://share.streamlit.io), **Create app** → repositório `DashBoard_Medicao`, branch `main`, arquivo `app.py`.
+2. Em **Advanced settings › Secrets**, cole o conteúdo no formato:
+   ```toml
+   respostas_csv = '''
+   Carimbo de data/hora,Você concorda em participar?,...
+   16/11/2026 15:34:42,Li e concordo em participar,...
+   '''
+   ```
+3. Depois do deploy, em **Settings › Sharing**, deixe o app privado e convide por e-mail só o grupo e o professor (seção 6.4).
+
+Cada `git push` no `main` atualiza o app publicado automaticamente.
+
 ## Limpeza e codificação
 
 Por decisão acordada com o professor, **todas as 52 respostas são válidas** (`APPLY_DISCARD_RULES = False`
