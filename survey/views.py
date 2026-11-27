@@ -244,7 +244,6 @@ def _qp1(df: pd.DataFrame):
         {"label": "Escore de patterns", "value": num(e["mediana"]), "sub": f"mediana · IQR {num(e['Q1'])}–{num(e['Q3'])}"},
         {"label": f"Escore ≥ {num(C.HIGH_THRESHOLD, 1)}", "value": pct(e["p_alto"]),
          "sub": f"Wilson {ci(e['IC95% Wilson'], as_pct=True)}", "accent": True},
-        {"label": "Margem de erro", "value": pp(e["margem de erro"]), "sub": f"n = {e['n']}"},
         {"label": "Usa IA diariamente ou mais", "value": pct(daily), "sub": "frequência de uso de IA"},
     ])
     left, right = st.columns([1, 1.3])
@@ -278,7 +277,6 @@ def _qp2(df: pd.DataFrame, plan: A.Plan, orders: dict):
         {"label": "ρ", "value": num(r.efeito), "sub": f"efeito {r.efeito_interp}", "accent": sig},
         {"label": "IC 95% (bootstrap)", "value": ci(r.efeito_ic), "sub": f"{C.BOOTSTRAP_N:,} reamostragens".replace(",", ".")},
         {"label": "p-valor", "value": pval(r.p), "sub": "único teste principal · sem correção"},
-        {"label": "Margem de erro", "value": pp(S.margin_of_error(r.n)), "sub": f"n = {r.n}"},
     ])
     left, right = st.columns([1.3, 1])
     with left:
@@ -324,7 +322,6 @@ def _qp3(df: pd.DataFrame, plan: A.Plan):
         {"label": "p (bruto)", "value": pval(kw.p)},
         {"label": "p (Holm)", "value": pval(kw.p_ajustado), "accent": bool((kw.p_ajustado or 1) < C.ALPHA)},
         {"label": "ε²", "value": num(kw.efeito, 3), "sub": "(H − k + 1) / (n − k)"},
-        {"label": "Margem de erro", "value": pp(S.margin_of_error(kw.n)), "sub": f"n = {kw.n}"},
     ])
     left, right = st.columns([1.3, 1])
     with left:
