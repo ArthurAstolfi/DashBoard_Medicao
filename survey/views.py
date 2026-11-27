@@ -203,26 +203,9 @@ def _likert_ia_pct(ctx: Context, dp_items: dict[str, str]):
         k = int(wide[col].replace("", np.nan).notna().sum())
         if k >= C.MIN_CELL:
             labels[col] = f"IA em {g} das tarefas (n={k})"
-    left, right = st.columns([1.4, 1])
-    with left:
-        chart(G.likert_diverging(wide, labels, C.FREQ5, C.FREQ5), key="lk_iapct_div")
-        st.caption("Distribuição das respostas ao item escolhido em cada faixa de uso de IA. "
-                   + ("No item invertido, à esquerda = mais patterns." if item in C.REVERSED_ITEMS else ""))
-    with right:
-        chart(G.box_by_group(df, "DP", "ia_pct_g", order, "Escore de patterns (1–5)"), key="lk_iapct_box")
-        st.caption("Escore de patterns (média dos 5 itens, DP5 já invertido) por faixa. Losango = média.")
-
-    if answered(df) >= 5:
-        rc = run_plan(df, tuple(ds.orders["exp_estrato"])).complementares["pct"]
-        sig = bool(np.isfinite(rc.p_ajustado) and rc.p_ajustado < C.ALPHA)
-        verdict(
-            f"Correlação de Spearman entre a parte das tarefas com IA e o escore de patterns: "
-            f"ρ = <b class='mono'>{num(rc.efeito)}</b> (efeito {rc.efeito_interp}), IC95% {ci(rc.efeito_ic)}, "
-            f"p ajustado (Holm) = {pval(rc.p_ajustado)}, n = {rc.n}. "
-            + ("A associação é estatisticamente significativa." if sig else
-               "A associação não é estatisticamente significativa.")
-            + " É uma análise complementar da QP2 e, por ser survey transversal, indica associação, não causa.",
-            "" if sig else "neutral")
+    chart(G.likert_diverging(wide, labels, C.FREQ5, C.FREQ5), key="lk_iapct_div")
+    st.caption("Distribuição das respostas ao item escolhido em cada faixa de uso de IA. "
+               + ("No item invertido, à esquerda = mais patterns." if item in C.REVERSED_ITEMS else ""))
 
 
 # ---------------------------------------------------------------------------
