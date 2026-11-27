@@ -97,12 +97,7 @@ def verdict(html: str, kind: str = ""):
 # ---------------------------------------------------------------------------
 def page_overview(ctx: Context):
     ds, df = ctx.ds, ctx.df
-    T.hero(
-        "Survey pré-registrado · Medição e Experimentação em ES · 2º/2026",
-        "IA &amp; <em>Design Patterns</em>",
-        "Associação entre a frequência de uso de assistentes de IA e a frequência percebida de aplicação de design "
-        "patterns. Survey transversal: mede associação percebida, não causa.",
-    )
+    T.hero("Survey pré-registrado · Medição e Experimentação em ES · 2º/2026", "IA &amp; <em>Design Patterns</em>")
     if not guard(ctx):
         return
 
@@ -156,9 +151,7 @@ def page_overview(ctx: Context):
 # ---------------------------------------------------------------------------
 def page_likert(ctx: Context):
     ds, df = ctx.ds, ctx.df
-    T.hero("QP1 · Descritiva", "Itens em escala <em>Likert</em>",
-           "Barras divergentes: a categoria do meio fica centrada no zero; à esquerda, as respostas de menor frequência "
-           "(Nunca, Raramente) e à direita as de maior frequência (Frequentemente, Sempre).")
+    T.hero("QP1 · Descritiva", "Itens em escala <em>Likert</em>")
     if not guard(ctx):
         return
 
@@ -201,9 +194,7 @@ def page_likert(ctx: Context):
 # ---------------------------------------------------------------------------
 def page_questions(ctx: Context):
     ds, df = ctx.ds, ctx.df
-    T.hero("Inferência · seção 5.3", "Questões de <em>pesquisa</em>",
-           "QP1 é descritiva; a QP2 é o único teste principal (sem correção); "
-           "a QP2 complementar e a QP3 formam a família secundária, com correção de Holm.")
+    T.hero("Inferência · seção 5.3", "Questões de <em>pesquisa</em>")
     if not guard(ctx):
         return
     if answered(df) < 5:
@@ -414,8 +405,7 @@ def _contingencies(plan: A.Plan):
 # ---------------------------------------------------------------------------
 def page_explorer(ctx: Context):
     ds, df = ctx.ds, ctx.df
-    T.hero("Exploratório · seção 5.4", "Explorador de <em>cruzamentos</em>",
-           "Análises fora do plano principal: ficam marcadas como exploratórias e não sustentam conclusões.")
+    T.hero("Exploratório · seção 5.4", "Explorador de <em>cruzamentos</em>")
     if not guard(ctx):
         return
     segs = {k: v["rotulo"] for k, v in C.SEGMENTS.items()}
@@ -478,9 +468,7 @@ def _alpha_ci(values: np.ndarray) -> tuple[float, float]:
 
 def page_reliability(ctx: Context):
     df = ctx.df
-    T.hero("Qualidade da medida · seção 5.5", "Confiabilidade dos <em>construtos</em>",
-           "≥ 0,70 aceitável · 0,60–0,70 aceitável com ressalva · &lt; 0,60 escore mantido, com a QP2 repetida item a item. "
-           "IC 95% por bootstrap.")
+    T.hero("Qualidade da medida · seção 5.5", "Confiabilidade dos <em>construtos</em>")
     if not guard(ctx):
         return
 
@@ -544,22 +532,11 @@ def page_reliability(ctx: Context):
 # ---------------------------------------------------------------------------
 def page_data(ctx: Context):
     ds = ctx.ds
-    T.hero("Rastreabilidade", "Dados e <em>codificação</em>",
-           "O dashboard lê os dados brutos a cada carregamento e reaplica a codificação da seção 5.1. "
-           "O formulário não coleta nome, e-mail ou outro dado identificável.")
+    T.hero("Rastreabilidade", "Dados e <em>codificação</em>")
     for w in ds.warnings:
         st.caption("ℹ️ " + w)
 
-    t1, t2, t3, t4, t5 = st.tabs(["Verificações de qualidade", "Brutos", "Codificados", "Descartes", "Dicionário"])
-    with t1:
-        st.caption("Critérios da seção 5.2 avaliados em cada resposta. Por decisão acordada com o professor, eles não "
-                   "excluem respostas: todas as respostas recebidas são válidas.")
-        summary = ds.flags.groupby(["regra", "motivo"]).size().reset_index(name="respostas")
-        st.dataframe(summary, hide_index=True, width="stretch")
-        flags = ds.flags.copy()
-        flags["data_resposta"] = pd.to_datetime(flags["data_resposta"]).dt.strftime("%d/%m/%Y %H:%M:%S")
-        with st.expander("Linhas sinalizadas"):
-            st.dataframe(flags.drop(columns="responsavel"), hide_index=True, width="stretch")
+    t2, t3, t4, t5 = st.tabs(["Brutos", "Codificados", "Descartes", "Dicionário"])
     with t2:
         st.dataframe(ds.raw, hide_index=True, width="stretch")
     with t3:
@@ -602,6 +579,6 @@ def page_data(ctx: Context):
 # 7. Metodologia
 # ---------------------------------------------------------------------------
 def page_methodology(ctx: Context):
-    T.hero("Protocolo", "Metodologia e <em>desvios</em>", "O que foi planejado na Parte 1, o que foi executado e por quê.")
+    T.hero("Protocolo", "Metodologia e <em>desvios</em>")
     md = Path(ROOT / "docs" / "metodologia.md")
     st.markdown(md.read_text(encoding="utf-8") if md.exists() else "_docs/metodologia.md não encontrado._")

@@ -6,6 +6,7 @@ secondaryBackgroundColor = "#16191d"
 textColor = "#f3f4f6"
 borderColor = "#23272e"
 font = "sans serif"
+baseFontSize = 17
 
 [browser]
 gatherUsageStats = false

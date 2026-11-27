@@ -15,8 +15,9 @@ SURFACE = "#101215"
 SURFACE_2 = "#16191d"
 BORDER = "#23272e"
 INK = "#f3f4f6"
-INK2 = "#9aa1ac"
-INK3 = "#5d6470"
+INK2 = INK  # textos secundários também em branco
+INK3 = INK
+LINE = "#5d6470"  # linhas de referência / bordas neutras
 GRID = "#1f2329"
 
 ACCENT = "#c8ff3d"  # cor de contraste principal
@@ -126,10 +127,24 @@ h2 {{ font-weight: 700; }}
   border-left: 3px solid {ACCENT}; background: {SURFACE}; border-radius: 0 12px 12px 0;
   padding: 12px 16px; color: {INK}; margin: .6rem 0 1rem;
 }}
-.verdict.neutral {{ border-left-color: {INK3}; }}
+.verdict.neutral {{ border-left-color: {LINE}; }}
 .verdict.mid {{ border-left-color: #facc15; }}
 
 /* ---------- widgets ---------- */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: {INK} !important; }}
+
+/* filtros (multiselect da barra lateral) */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {{
+  background: {SURFACE_2}; border: 1px solid #3a414b; border-radius: 10px;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] > div:hover,
+[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within {{ border-color: {ACCENT}; }}
+[data-testid="stSidebar"] [data-baseweb="select"] input::placeholder,
+[data-testid="stSidebar"] [data-baseweb="select"] [aria-hidden="true"] {{ color: {INK} !important; opacity: 1; }}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {{ color: {INK}; fill: {INK}; }}
+[data-baseweb="tag"] {{ background: {ACCENT} !important; }}
+[data-baseweb="tag"] span, [data-baseweb="tag"] svg {{ color: {BG} !important; fill: {BG} !important; font-weight: 600; }}
+[data-testid="stSidebar"] label p {{ color: {INK}; font-weight: 600; }}
 [data-testid="stMetric"] {{ background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 14px; padding: 12px 16px; }}
 [data-testid="stMetricValue"] {{ font-family: {MONO}; }}
 [data-testid="stDataFrame"], [data-testid="stTable"] {{ border: 1px solid {BORDER}; border-radius: 12px; overflow: hidden; }}

@@ -26,8 +26,8 @@ def _layout(fig: go.Figure, height: int = 380, title: str | None = None, **kw) -
     fig.update_layout(
         height=height,
         margin=dict(l=12, r=16, t=56 if title else 40, b=12),
-        title=dict(text=title, font=dict(size=15, color=T.INK), x=0.01, y=0.97) if title else None,
-        font=dict(family=T.FONT, color=T.INK, size=13),
+        title=dict(text=title, font=dict(size=16, color=T.INK), x=0.01, y=0.97) if title else None,
+        font=dict(family=T.FONT, color=T.INK, size=14),
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
         hoverlabel=dict(bgcolor=T.SURFACE_2, bordercolor=T.ACCENT_DIM, font=dict(family=T.FONT, color=T.INK)),
@@ -81,7 +81,7 @@ def likert_diverging(df: pd.DataFrame, items: dict[str, str], levels: list, leve
                 hovertemplate="<b>%{y}</b><br>" + lv_label + ": %{x:.1f}% (%{customdata[0]} de %{customdata[1]})<extra></extra>",
             )
         )
-    fig.add_vline(x=0, line=dict(color=T.INK3, width=1, dash="dot"))
+    fig.add_vline(x=0, line=dict(color=T.LINE, width=1, dash="dot"))
     fig.update_layout(barmode="overlay", bargap=0.3)
     fig.update_xaxes(range=[-104, 104], title=None, zeroline=False,
                      tickvals=[-100, -50, 0, 50, 100], ticktext=["100%", "50%", "0", "50%", "100%"])
@@ -171,7 +171,7 @@ def ci_forest(rows: list[tuple[str, float, tuple[float, float] | None, float]], 
                         textfont=dict(family=T.MONO, color=col, size=12),
                         hovertemplate=f"<b>{label}</b><br>ρ = {est:.3f}<br>IC95% [{ci[0]:.2f}; {ci[1]:.2f}]<br>p = {p:.4f}<extra></extra>"
                         if ci else None)
-    fig.add_vline(x=0, line=dict(color=T.INK3, width=1, dash="dot"))
+    fig.add_vline(x=0, line=dict(color=T.LINE, width=1, dash="dot"))
     fig.update_xaxes(title=xlabel, range=[-1, 1], zeroline=False)
     fig.update_yaxes(showgrid=False, automargin=True, range=[-0.6, len(rows) - 0.3])
     return _layout(fig, height=120 + 66 * len(rows))
