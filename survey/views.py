@@ -111,7 +111,6 @@ def page_overview(ctx: Context):
             {"label": "Respostas recebidas", "count": n_raw, "sub": f"{start:%d/%m} → {end:%d/%m/%Y}"},
             {"label": "Descartadas", "count": n_disc, "sub": "ver log em Dados" if n_disc else "nenhuma exclusão"},
             {"label": "Válidas", "count": n_valid, "accent": True, "sub": "meta do protocolo: 50"},
-            {"label": "No recorte atual", "count": len(df), "sub": "com filtros" if ctx.filters else "sem filtros"},
         ]
     )
 
