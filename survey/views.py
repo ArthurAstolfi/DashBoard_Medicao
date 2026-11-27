@@ -138,13 +138,6 @@ def page_overview(ctx: Context):
     with right:
         chart(G.category_bars(df["ia_freq"], C.IA_FREQ_ORDER, "Frequência de uso de IA"))
 
-    n_items = answered(df)
-    if n_items < len(df):
-        st.caption(
-            f"{len(df) - n_items} resposta(s) encerraram o formulário na pergunta de filtro e não têm itens respondidos; "
-            f"elas contam na amostra, e cada análise usa os casos completos (n = {n_items})."
-        )
-
 
 # ---------------------------------------------------------------------------
 # 2. Likert
