@@ -216,14 +216,6 @@ def page_questions(ctx: Context):
         return
 
     plan = run_plan(df, tuple(ds.orders["exp_estrato"]))
-    r = plan.principal
-    sig = bool(np.isfinite(r.p) and r.p < C.ALPHA)
-    T.kpis([
-        {"label": "QP2 · ρ principal", "value": num(r.efeito), "sub": f"IC95% {ci(r.efeito_ic)}", "accent": sig},
-        {"label": "QP2 · p-valor", "value": pval(r.p), "sub": "teste principal · sem correção", "accent": sig},
-        {"label": "QP3 · Kruskal-Wallis", "value": pval(plan.kruskal.p), "sub": f"p Holm {pval(plan.kruskal.p_ajustado)}"},
-        {"label": "Escore de patterns", "value": num(df["DP"].median()), "sub": f"mediana · n = {answered(df)}"},
-    ])
 
     tabs = st.tabs(["QP1 · Descritiva", "QP2 · Associação", "QP3 · Experiência", "Família (Holm)", "Contingências"])
     with tabs[0]:
@@ -595,4 +587,5 @@ def page_data(ctx: Context):
 def page_methodology(ctx: Context):
     T.hero("Protocolo", "Metodologia e <em>desvios</em>")
     md = Path(ROOT / "docs" / "metodologia.md")
-    st.markdown(md.read_text(encoding="utf-8") if md.exists() else "_docs/metodologia.md não encontrado._")
+    with st.container(key="metodologia"):  # classe .st-key-metodologia (fonte maior no theme.py)
+        st.markdown(md.read_text(encoding="utf-8") if md.exists() else "_docs/metodologia.md não encontrado._")

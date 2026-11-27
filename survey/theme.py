@@ -121,6 +121,9 @@ h2 {{ font-weight: 700; }}
 .qp-head .id {{ font: 800 .9rem/1 {MONO}; color: {BG}; background: {ACCENT}; padding: 6px 10px; border-radius: 8px; }}
 .qp-head .q {{ font-size: 1.3rem; font-weight: 700; color: {INK}; }}
 .muted {{ color: {INK2}; }}
+.st-key-metodologia p, .st-key-metodologia li {{ font-size: 1.2rem; line-height: 1.6; }}
+.st-key-metodologia h2 {{ font-size: 1.7rem; margin-top: 1.4rem; }}
+.st-key-metodologia li {{ margin-bottom: .3rem; }}
 .mono {{ font-family: {MONO}; }}
 
 .verdict {{
