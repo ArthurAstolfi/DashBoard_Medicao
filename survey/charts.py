@@ -148,7 +148,8 @@ def donut(s: pd.Series, order: list[str], title: str | None = None) -> go.Figure
         go.Pie(
             labels=[str(l).replace("Desenvolvedor(a)", "Dev.") for l in counts.index], values=counts.values, hole=0.62, sort=False, direction="clockwise",
             marker=dict(colors=colors, line=dict(color=T.SURFACE, width=3)),
-            textinfo="percent", textfont=dict(family=T.MONO, color=T.BG, size=13),
+            textinfo="percent", textposition="inside", insidetextorientation="horizontal",
+            textfont=dict(family=T.MONO, color=T.BG, size=13),
             hovertemplate="<b>%{label}</b><br>%{value} respostas · %{percent}<extra></extra>", pull=[0.03] + [0] * (len(counts) - 1),
         )
     )
@@ -156,7 +157,9 @@ def donut(s: pd.Series, order: list[str], title: str | None = None) -> go.Figure
                        x=0.5, y=0.5, showarrow=False, font=dict(size=30, color=T.INK, family=T.MONO))
     _layout(fig, height=400, title=title)
     fig.update_layout(legend=dict(orientation="v", x=1.02, y=0.5, yanchor="middle", xanchor="left",
-                                  font=dict(color=T.INK2)), margin=dict(l=12, r=12, t=56, b=12))
+                                  font=dict(color=T.INK2)), margin=dict(l=12, r=12, t=56, b=12),
+                      # fatia pequena demais para o rótulo: esconde o % (continua no hover) em vez de jogá-lo para fora
+                      uniformtext=dict(minsize=11, mode="hide"))
     return fig
 
 
