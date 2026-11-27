@@ -57,7 +57,10 @@ def ci(t, d: int = 2, as_pct: bool = False) -> str:
     return f"[{f(t[0])}; {f(t[1])}]"
 
 
-def chart(fig, key: str | None = None):
+def chart(fig, key: str | None = None, height: int | None = None):
+    """height: força a altura, para alinhar gráficos lado a lado."""
+    if height:
+        fig.update_layout(height=height)
     st.plotly_chart(fig, width="stretch", config=PLOTLY_CFG, key=key)
 
 
@@ -119,7 +122,7 @@ def page_overview(ctx: Context):
     with left:
         chart(G.timeline(ds.coded))
     with right:
-        chart(G.category_bars(df["canal_g"], ds.orders["canal_g"], "Canal de origem"))
+        chart(G.category_bars(df["canal_g"], ds.orders["canal_g"], "Canal de origem"), height=340)
 
     T.section("02", "Quem respondeu", f"categorias com menos de {C.MIN_CELL} pessoas são agrupadas")
     left, right = st.columns([1.25, 1])
@@ -127,7 +130,7 @@ def page_overview(ctx: Context):
         segs = {"exp": "Experiência", "cargo_g": "Situação", "porte_g": "Porte", "lang_g": "Linguagem"}
         dim = st.pills("Dimensão", list(segs), format_func=segs.get, default="exp",
                                    label_visibility="collapsed", key="ov_dim") or "exp"
-        chart(G.category_bars(df[dim], ds.orders[dim]), key=f"ov_{dim}")
+        chart(G.category_bars(df[dim], ds.orders[dim]), key=f"ov_{dim}", height=344)  # + pills ≈ 400 do donut
     with right:
         chart(G.donut(df["cargo_g"], ds.orders["cargo_g"], "Situação atual"))
 
@@ -136,7 +139,7 @@ def page_overview(ctx: Context):
     with left:
         chart(G.multiselect_bars(df[df["ia_usos"] != ""]))
     with right:
-        chart(G.category_bars(df["ia_freq"], C.IA_FREQ_ORDER, "Frequência de uso de IA"))
+        chart(G.category_bars(df["ia_freq"], C.IA_FREQ_ORDER, "Frequência de uso de IA"), height=380)
 
 
 # ---------------------------------------------------------------------------
@@ -289,7 +292,7 @@ def _qp2(df: pd.DataFrame, plan: A.Plan, orders: dict):
         for k, lab in (("pct", "Compl. · parte das tarefas"), ("rotina", "Compl. · faz parte da rotina")):
             rc = plan.complementares[k]
             rows.append((lab, rc.efeito, rc.efeito_ic, rc.p_ajustado))
-        chart(G.ci_forest(rows), key="qp2_forest")
+        chart(G.ci_forest(rows), key="qp2_forest", height=440)
         st.caption("ρ e IC 95% por bootstrap. Em destaque: IC que não cruza o zero. "
                    "Nas complementares, o p do tooltip já é o ajustado por Holm.")
 
@@ -333,7 +336,7 @@ def _qp3(df: pd.DataFrame, plan: A.Plan):
     with right:
         T.section("b", "Uso de IA × patterns em cada estrato", "exploratória")
         rows = [(f"{g} (n={r.n})", r.efeito, r.efeito_ic, r.p_ajustado) for g, r in plan.por_estrato.items()]
-        chart(G.ci_forest(rows), key="qp3_forest")
+        chart(G.ci_forest(rows), key="qp3_forest", height=440)
 
     if (kw.p_ajustado or 1) < C.ALPHA:
         verdict(f"<b>O escore de patterns difere entre os estratos</b> (H = {num(kw.estatistica)}, "
@@ -383,7 +386,7 @@ def _contingencies(plan: A.Plan):
     rows = [
         ("Confiabilidade do escore de patterns", f"α = {num(a, 3)} ({S.interpret_alpha(a)})",
          "≥ 0,60: escore mantido; QP2 não precisa ser repetida item a item" if a >= 0.60
-         else "< 0,60: QP2 repetida item a item com Holm; limitação declarada"),
+         else "< 0,60: QP2 repetida item a item com Holm; ameaça à validade declarada"),
         ("α sem o item invertido (sensibilidade)", f"α = {num(plan.alpha_dp_sem_invertido, 3)}",
          "Apenas sensibilidade: nenhum item sai do escore principal"),
         ("α padronizado dos 3 itens de IA", f"α = {num(plan.alpha_ia_padronizado, 3)}",
@@ -483,7 +486,7 @@ def page_reliability(ctx: Context):
             if a >= 0.7:
                 return "Escore mantido."
             if a >= 0.6:
-                return "Escore mantido (pré-registrado). Faixa 0,60–0,70: aceitável com ressalva, limitação declarada."
+                return "Escore mantido (pré-registrado). Faixa 0,60–0,70: aceitável com ressalva, ameaça à validade declarada."
             return "Escore mantido; QP2 repetida item a item com Holm (aba Contingências)."
         if a >= 0.7:
             return ("α padronizado ≥ 0,70: os 3 itens poderiam formar um escore. A QP2 usa a frequência de uso como "

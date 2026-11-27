@@ -35,11 +35,16 @@
 - **D4 · Grupos pequenos:** porte "Até 50" juntado a "51 a 500" → **"Até 500 pessoas"**; nominais pequenas viram "Outras"
 - **D5 · Planilha:** limpeza e codificação feitas em Python, para ser reprodutível
 
-## 5. Limitações
+## 5. Ameaças à validade
 
-- Amostra por conveniência: descreve só esta amostra
-- Muitos estagiários/juniores e empresas grandes
-- Pouca variação no uso de IA (ninguém marcou "Nunca")
-- Confiabilidade do escore só aceitável (α entre 0,60 e 0,70)
-- Survey transversal: mostra associação, não causa
-- Com n ≈ 50, só efeitos de |ρ| ≥ 0,39 têm 80% de poder
+Ameaças à validade são os fatores que podem enfraquecer as conclusões deste estudo. Elas foram agrupadas em quatro tipos.
+
+**Validade externa: dá para generalizar?** A amostra é por conveniência: a maior parte das respostas veio de grupos de WhatsApp, de divulgação dentro de empresas e de indicação de colegas. Há também concentração de pessoas de empresas grandes (mais de 500 funcionários) e de estagiários e juniores. Por isso, os resultados descrevem esta amostra, e não os desenvolvedores em geral.
+
+**Validade de construto: medimos o que queríamos medir?** O escore de patterns teve α de Cronbach de 0,62, aceitável com ressalva. Além disso, houve efeito teto no uso de IA: ninguém respondeu "Nunca" ou "Mensalmente", o que deixa pouca variação para comparar.
+
+**Validade interna: a relação é de causa?** O desenho é transversal, então os resultados mostram associação, não causa. A direção pode até ser a inversa: talvez quem já aplica patterns seja quem mais adota IA, e não a IA que leva aos patterns.
+
+**Validade de conclusão: a análise tem força suficiente?** Com cerca de 50 respostas, o estudo só tem 80% de poder estatístico (a chance de detectar um efeito que realmente existe) para correlações de |ρ| ≥ 0,39. Efeitos menores podem passar despercebidos. Além disso, foram mantidas respostas que falhariam nos critérios de descarte; elas aparecem marcadas no dashboard, por transparência.
+
+Por isso, todo resultado vem acompanhado de intervalo de confiança: para mostrar não só o número, mas também o quanto ele é incerto.
