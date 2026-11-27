@@ -5,6 +5,8 @@ Execute com:  streamlit run app.py
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import streamlit as st
 
 from survey import config as C
@@ -26,8 +28,24 @@ st.logo(
 # ---------------------------------------------------------------------------
 # Dados brutos: export do formulário em data/raw/respostas.csv
 # ---------------------------------------------------------------------------
+def code_version() -> str:
+    """Assinatura do código que monta o Dataset.
+
+    O st.cache_data só olha o corpo de load_dataset; sem isso, um deploy novo no
+    Streamlit Cloud (que recarrega o código sem reiniciar o processo) reaproveita
+    um Dataset montado pelo código antigo.
+    """
+    import hashlib
+
+    h = hashlib.sha256()
+    for mod in (D, C):
+        h.update(Path(mod.__file__).read_bytes())
+    h.update(D.MANUAL_DISCARDS_CSV.read_bytes() if D.MANUAL_DISCARDS_CSV.exists() else b"")
+    return h.hexdigest()
+
+
 @st.cache_data(show_spinner=False)
-def load_dataset(content: bytes) -> D.Dataset:
+def load_dataset(content: bytes, version: str) -> D.Dataset:
     return D.build_dataset(D.read_csv_bytes(content), D.read_manual_discards())
 
 
@@ -46,7 +64,7 @@ if content is None:
     st.error("Dados não encontrados: coloque o CSV exportado do formulário em `data/raw/respostas.csv` "
              "ou configure o secret `respostas_csv` no Streamlit Cloud.")
     st.stop()
-ds = load_dataset(content)
+ds = load_dataset(content, code_version())
 
 # ---------------------------------------------------------------------------
 # Filtros por segmento (aplicados às respostas válidas)
