@@ -139,10 +139,15 @@ def timeline(coded: pd.DataFrame) -> go.Figure:
 
 def donut(s: pd.Series, order: list[str], title: str | None = None) -> go.Figure:
     counts = s[s != ""].value_counts().reindex([o for o in order if (s == o).any()])
+    colors = SERIES[: len(counts)]
+    missing = int((s == "").sum() + s.isna().sum())
+    if missing:  # quem não respondeu entra como fatia própria, para o total bater com a amostra
+        counts = pd.concat([counts, pd.Series({"Não informado": missing})])
+        colors = colors + [T.LINE]
     fig = go.Figure(
         go.Pie(
             labels=[str(l).replace("Desenvolvedor(a)", "Dev.") for l in counts.index], values=counts.values, hole=0.62, sort=False, direction="clockwise",
-            marker=dict(colors=SERIES[: len(counts)], line=dict(color=T.SURFACE, width=3)),
+            marker=dict(colors=colors, line=dict(color=T.SURFACE, width=3)),
             textinfo="percent", textfont=dict(family=T.MONO, color=T.BG, size=13),
             hovertemplate="<b>%{label}</b><br>%{value} respostas · %{percent}<extra></extra>", pull=[0.03] + [0] * (len(counts) - 1),
         )
