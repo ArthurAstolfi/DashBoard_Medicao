@@ -157,6 +157,9 @@ MERGED_NAMES = {
     ("Menos de 3 anos", "De 3 a 5 anos"): "Até 5 anos",
     ("Até 50 pessoas", "51 a 500 pessoas"): "Até 500 pessoas",
     ("51 a 500 pessoas", "Mais de 500 pessoas"): "Mais de 50 pessoas",
+    ("0%", "1–25%"): "Até 25%",
+    ("1–25%", "26–50%"): "1–50%",
+    ("0%", "1–25%", "26–50%"): "Até 50%",
 }
 MIN_STRATUM = 10  # estratos com menos de 10 respostas são agregados ao vizinho
 MIN_CELL = 5  # categorias/células com menos de 5 respondentes não aparecem isoladas

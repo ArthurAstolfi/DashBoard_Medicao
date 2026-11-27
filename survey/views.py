@@ -157,6 +157,8 @@ def page_likert(ctx: Context):
     chart(G.likert_diverging(df, {"ia_rotina_n": C.ITEM_LABELS["ia_rotina"]}, [1, 2, 3, 4, 5],
                              list(C.LIKERT5_LABELS.values())))
 
+    _likert_ia_pct(ctx, dp_items)
+
     T.section("⇄", "Comparar um item entre segmentos", f"grupos com menos de {C.MIN_CELL} pessoas são ocultados")
     c1, c2 = st.columns([1.3, 2])
     item = c1.selectbox("Item", list(dp_items) + ["ia_rotina_n"],
@@ -180,6 +182,47 @@ def page_likert(ctx: Context):
                "Nunca/Raramente indica MAIS uso de patterns, por isso ele é recodificado como 6 − x no escore. "
                "A pergunta de atenção não entra em nenhum escore. Escala de concordância (1–5) no item de IA: "
                "à esquerda discordância, à direita concordância.")
+
+
+def _likert_ia_pct(ctx: Context, dp_items: dict[str, str]):
+    """Parte das tarefas feitas com IA × aplicação de design patterns."""
+    ds, df = ctx.ds, ctx.df
+    T.section("IA × DP", "Parte das tarefas com IA × uso de design patterns",
+              f"faixas com menos de {C.MIN_CELL} pessoas são agregadas à vizinha")
+    order = [g for g in ds.orders["ia_pct_g"] if g in set(df["ia_pct_g"])]
+    if not order:
+        st.info("Sem respostas sobre a parte das tarefas feita com IA nos filtros atuais.")
+        return
+
+    item = st.selectbox("Item de patterns", list(dp_items),
+                        format_func=lambda i: C.ITEM_LABELS[i], key="lk_iapct_item")
+    wide, labels = pd.DataFrame(index=df.index), {}
+    for g in order:
+        col = f"__{g}"
+        wide[col] = df[item].where(df["ia_pct_g"] == g)
+        k = int(wide[col].replace("", np.nan).notna().sum())
+        if k >= C.MIN_CELL:
+            labels[col] = f"IA em {g} das tarefas (n={k})"
+    left, right = st.columns([1.4, 1])
+    with left:
+        chart(G.likert_diverging(wide, labels, C.FREQ5, C.FREQ5), key="lk_iapct_div")
+        st.caption("Distribuição das respostas ao item escolhido em cada faixa de uso de IA. "
+                   + ("No item invertido, à esquerda = mais patterns." if item in C.REVERSED_ITEMS else ""))
+    with right:
+        chart(G.box_by_group(df, "DP", "ia_pct_g", order, "Escore de patterns (1–5)"), key="lk_iapct_box")
+        st.caption("Escore de patterns (média dos 5 itens, DP5 já invertido) por faixa. Losango = média.")
+
+    if answered(df) >= 5:
+        rc = run_plan(df, tuple(ds.orders["exp_estrato"])).complementares["pct"]
+        sig = bool(np.isfinite(rc.p_ajustado) and rc.p_ajustado < C.ALPHA)
+        verdict(
+            f"Correlação de Spearman entre a parte das tarefas com IA e o escore de patterns: "
+            f"ρ = <b class='mono'>{num(rc.efeito)}</b> (efeito {rc.efeito_interp}), IC95% {ci(rc.efeito_ic)}, "
+            f"p ajustado (Holm) = {pval(rc.p_ajustado)}, n = {rc.n}. "
+            + ("A associação é estatisticamente significativa." if sig else
+               "A associação não é estatisticamente significativa.")
+            + " É uma análise complementar da QP2 e, por ser survey transversal, indica associação, não causa.",
+            "" if sig else "neutral")
 
 
 # ---------------------------------------------------------------------------

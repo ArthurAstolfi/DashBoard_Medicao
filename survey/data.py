@@ -234,6 +234,8 @@ def add_groupings(valid: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, list[str
         vals = [v for v in out[f"{col}_g"].unique() if v]
         ordered = [v for v in (base or []) if v in vals] or sorted(v for v in vals if v != "Outras")
         orders[f"{col}_g"] = ordered + [v for v in vals if v not in ordered and v != "Outras"] + (["Outras"] if "Outras" in vals else [])
+    # parte das tarefas com IA: faixas com menos de 5 respondentes vão para a vizinha (seção 6.4)
+    out["ia_pct_g"], orders["ia_pct_g"] = merge_small_ordinal(out["ia_pct"], C.IA_PCT_ORDER, C.MIN_CELL, C.MERGED_NAMES)
     orders["exp"] = C.EXP_ORDER
     return out, orders
 
