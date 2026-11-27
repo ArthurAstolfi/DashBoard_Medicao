@@ -178,11 +178,6 @@ def page_likert(ctx: Context):
     else:
         chart(G.likert_diverging(wide, labels, C.FREQ5, C.FREQ5))
 
-    st.caption("O item “Escrevo código SEM pensar em patterns” é mostrado com as respostas originais: nele, responder "
-               "Nunca/Raramente indica MAIS uso de patterns, por isso ele é recodificado como 6 − x no escore. "
-               "A pergunta de atenção não entra em nenhum escore. Escala de concordância (1–5) no item de IA: "
-               "à esquerda discordância, à direita concordância.")
-
 
 def _likert_ia_pct(ctx: Context, dp_items: dict[str, str]):
     """Parte das tarefas feitas com IA × aplicação de design patterns."""
