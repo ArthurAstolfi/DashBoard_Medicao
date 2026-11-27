@@ -134,16 +134,26 @@ h2 {{ font-weight: 700; }}
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: {INK} !important; }}
 
 /* filtros (multiselect da barra lateral) */
-[data-testid="stSidebar"] [data-baseweb="select"] > div {{
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] div:has(> [data-testid="stMultiSelectTagsContainer"]) {{
   background: {SURFACE_2}; border: 1px solid #3a414b; border-radius: 10px;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] > div:hover,
-[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within {{ border-color: {ACCENT}; }}
+[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] div:has(> [data-testid="stMultiSelectTagsContainer"]):hover,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] div:has(> [data-testid="stMultiSelectTagsContainer"]):focus-within {{
+  border-color: {ACCENT};
+}}
 [data-testid="stSidebar"] [data-baseweb="select"] input::placeholder,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] input::placeholder,
 [data-testid="stSidebar"] [data-baseweb="select"] [aria-hidden="true"] {{ color: {INK} !important; opacity: 1; }}
-[data-testid="stSidebar"] [data-baseweb="select"] svg {{ color: {INK}; fill: {INK}; }}
-[data-baseweb="tag"] {{ background: {ACCENT} !important; }}
-[data-baseweb="tag"] span, [data-baseweb="tag"] svg {{ color: {BG} !important; fill: {BG} !important; font-weight: 600; }}
+[data-testid="stSidebar"] [data-baseweb="select"] svg,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] > div svg {{ color: {INK}; }}
+/* itens selecionados: fundo verde, texto preto */
+[data-baseweb="tag"], [data-testid="stMultiSelect"] [data-tag] {{ background: {ACCENT} !important; }}
+[data-baseweb="tag"] *, [data-testid="stMultiSelect"] [data-tag],
+[data-testid="stMultiSelect"] [data-tag] * {{ color: #000 !important; font-weight: 600; }}
+[data-testid="stMultiSelect"] [data-tag] svg {{ fill: #000 !important; }}
 [data-testid="stSidebar"] label p {{ color: {INK}; font-weight: 600; }}
 [data-testid="stMetric"] {{ background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 14px; padding: 12px 16px; }}
 [data-testid="stMetricValue"] {{ font-family: {MONO}; }}
